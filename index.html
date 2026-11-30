@@ -4,376 +4,483 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cute Demon Hunters – Eclipse Rising</title>
+<title>Cute Demon Hunters - Eclipse Rising</title>
 <style>
+:root{
+  --bg:#080713;--panel:#151126;--purple:#a855f7;
+  --blue:#38bdf8;--pink:#ec4899;--gold:#facc15;
+  --text:#f5efff;--muted:#b7accd;--line:#51416d;
+}
 *{box-sizing:border-box}
-:root{--purple:#a855f7;--pink:#ec4899;--blue:#60a5fa;--gold:#facc15;--panel:#171329}
-body{margin:0;background:#080612;color:#f5edff;font-family:Arial,sans-serif}
-header{position:sticky;top:0;z-index:10;background:#100b20ed;border-bottom:1px solid #7144a5;padding:14px;backdrop-filter:blur(12px)}
-.brand{font-size:22px;font-weight:bold;color:#e9c5ff}
-nav{display:flex;gap:8px;overflow-x:auto;margin-top:12px}
-button{cursor:pointer;border:1px solid #8250b5;background:linear-gradient(135deg,#6425a0,#321451);color:white;padding:10px 15px;border-radius:10px;font-weight:bold}
-button:hover{filter:brightness(1.3);transform:translateY(-1px)}
+body{
+  margin:0;background:radial-gradient(ellipse at top,#21113e,#080713 65%);
+  color:var(--text);font-family:Arial,sans-serif;min-height:100vh;
+}
+header{
+  padding:25px 15px;text-align:center;
+  background:linear-gradient(120deg,#160d2e,#080713,#21113e);
+  border-bottom:1px solid var(--line);
+}
+header h1{font-size:clamp(25px,5vw,43px);color:#e9c9ff;
+text-shadow:0 0 20px #a855f7;margin:5px}
+header p{color:var(--muted)}
+nav{
+  display:flex;gap:8px;overflow-x:auto;padding:12px;
+  background:#0d0a19;position:sticky;top:0;z-index:5;
+}
 nav button{white-space:nowrap}
-main{max-width:1200px;margin:auto;padding:20px}
-section{display:none}
-section.active{display:block;animation:fade .4s}
-@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-.hero{min-height:340px;border:1px solid #8b50ba;border-radius:20px;overflow:hidden;position:relative;background:linear-gradient(90deg,#10091be8,#160b1a88),url("a_vibrant_anime_style_game_ui_splash_dashboard_cr.png") center/cover;display:flex;align-items:end;padding:28px;box-shadow:0 0 35px #8538bd44}
-.hero h1{font-size:clamp(30px,6vw,55px);margin:0;color:#f2d7ff;text-shadow:0 0 20px #b45cff}
-.hero p{max-width:550px;line-height:1.6}
-.panel,.card{background:linear-gradient(145deg,#1d1730,#100d1d);border:1px solid #50376d;border-radius:16px;padding:18px;box-shadow:0 8px 25px #0005}
-.panel{margin:16px 0}
-h2{color:#e5b9ff}
-h3{margin:8px 0;color:#f1d8ff}
-.stats{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}
-.stat{background:#211632;border:1px solid #66418a;padding:10px 15px;border-radius:12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
-.warrior{position:relative;overflow:hidden;transition:.2s}
-.warrior:hover{border-color:#d28cff;box-shadow:0 0 22px #a855f755}
-.avatar{height:125px;border-radius:12px;background:radial-gradient(circle,#6f3d9b,#171126 70%);display:grid;place-items:center;font-size:65px;margin-bottom:12px}
-.pill{display:inline-block;background:#38204e;color:#e8caff;padding:4px 8px;border-radius:20px;font-size:12px;margin:3px}
-.muted{color:#bcaaca;font-size:13px}
-.gold{color:#facc15}
-input{background:#120d20;color:white;border:1px solid #765097;border-radius:9px;padding:12px;width:100%;margin:8px 0}
-.big{font-size:30px}
-.progress{height:9px;background:#30233d;border-radius:10px;overflow:hidden;margin:10px 0}
-.progress span{display:block;height:100%;background:linear-gradient(90deg,#8b5cf6,#ec4899)}
-footer{text-align:center;color:#9886a9;padding:30px}
+button{
+  border:1px solid #7651a5;border-radius:10px;padding:11px 15px;
+  background:linear-gradient(120deg,#6d28d9,#31205e);
+  color:white;font-weight:bold;cursor:pointer;transition:.2s;
+}
+button:hover{filter:brightness(1.3);transform:translateY(-2px)}
 button:disabled{opacity:.4;cursor:not-allowed}
+main{max-width:1150px;margin:auto;padding:18px}
+.page{display:none;animation:fade .35s}
+.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.hero{
+  min-height:300px;padding:30px 20px;border:1px solid #7047a5;
+  border-radius:20px;display:flex;align-items:center;
+  background:linear-gradient(90deg,#090714dd,#140c29bb),
+  url('a_vibrant_anime_style_game_ui_splash_dashboard_cr.png') center/cover;
+  box-shadow:0 0 35px #8b5cf633;
+}
+.hero h2{font-size:clamp(28px,5vw,48px);color:#e9c9ff}
+.panel{
+  background:linear-gradient(145deg,#1c1530,#100d1d);
+  border:1px solid #51416d;border-radius:16px;padding:17px;margin:12px 0;
+  box-shadow:0 0 20px #0005;
+}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px}
+.card{
+  padding:15px;background:#211832;border:1px solid #594477;
+  border-radius:13px;text-align:center;
+}
+.card.selected{border:2px solid #c084fc;box-shadow:0 0 18px #a855f7}
+.card .emoji{font-size:35px}
+.muted{color:var(--muted)}
+.stat{display:flex;gap:12px;flex-wrap:wrap}
+.stat span{background:#241a38;border:1px solid #5c437a;padding:9px 13px;border-radius:9px}
+input,select{
+  padding:11px;border-radius:9px;border:1px solid #75539b;
+  background:#100d1c;color:white;max-width:100%;
+}
+progress{width:100%;height:14px;accent-color:#a855f7}
+.battle-arena{
+  min-height:340px;position:relative;overflow:hidden;
+  border-radius:18px;border:1px solid #7951ad;
+  background:radial-gradient(ellipse at 50% 65%,#40205e,#130e25 55%,#070711);
+  padding:20px;text-align:center;
+}
+.enemy{font-size:75px;filter:drop-shadow(0 0 18px #b76cff);margin:10px}
+.enemy.hit{animation:hit .25s}
+@keyframes hit{50%{transform:translateX(12px) scale(.9);filter:brightness(2)}}
+.player{font-size:42px;margin:12px}
+.battle-log{
+  min-height:60px;background:#0b0915;border-radius:10px;padding:12px;
+  color:#d9c6ff;text-align:left;margin-top:12px;
+}
+.bar{height:14px;background:#342641;border-radius:20px;overflow:hidden}
+.bar>div{height:100%;background:linear-gradient(90deg,#7c3aed,#ec4899);transition:width .3s}
+.mission{cursor:pointer}
+.mission:hover{border-color:#c084fc}
+footer{text-align:center;color:#817692;padding:30px}
+.small{font-size:13px}
+@media(max-width:600px){main{padding:10px}.hero{min-height:250px}}
 </style>
 </head>
 <body>
 <header>
-  <div class="brand">🌙 CUTE DEMON HUNTERS: ECLIPSE RISING</div>
-  <div class="muted">A magical journey begins beneath the violet moon</div>
-  <nav>
-    <button onclick="show('home')">Home</button>
-    <button onclick="show('warriors')">Warriors</button>
-    <button onclick="show('team')">My Team</button>
-    <button onclick="show('kingdoms')">Kingdoms</button>
-    <button onclick="show('quests')">Quests</button>
-    <button onclick="show('treasure')">Treasure</button>
-    <button onclick="show('bonds')">Bonds</button>
-    <button onclick="show('evolution')">Evolution</button>
-    <button onclick="show('tournament')">Tournament</button>
-    <button onclick="show('pets')">Pets</button>
-  </nav>
+<h1>🌙 CUTE DEMON HUNTERS</h1>
+<p>✨ ECLIPSE RISING • The Magical War Begins ✨</p>
+<div class="stat" style="justify-content:center">
+<span>🪙 <b id="coins">500</b></span>
+<span>💎 <b id="gems">50</b></span>
+<span>⭐ Level <b id="level">1</b></span>
+<span>⚡ XP <b id="xp">0</b></span>
+</div>
 </header>
 
+<nav>
+<button onclick="show('home')">🏠 Home</button>
+<button onclick="show('warriors')">⚔️ Warriors</button>
+<button onclick="show('kingdoms')">🏰 Kingdoms</button>
+<button onclick="show('battle')">🔥 Battle Zone</button>
+<button onclick="show('quests')">🗺️ Quests</button>
+<button onclick="show('treasure')">💎 Treasure</button>
+<button onclick="show('pets')">🐾 Pets</button>
+<button onclick="show('bonds')">💞 Bonds</button>
+<button onclick="show('evolution')">✨ Evolution</button>
+<button onclick="show('tournament')">🏆 Tournament</button>
+</nav>
+
 <main>
-<section id="home" class="active">
-  <div class="hero">
-    <div>
-      <span class="pill">✦ THE ECLIPSE SAGA ✦</span>
-      <h1>Rise of the<br>50 Legendary Warriors</h1>
-      <p>Explore enchanted kingdoms, discover hidden treasures, build friendships and unlock the power sleeping within your warriors.</p>
-      <button onclick="show('warriors')">Explore Warriors ✨</button>
-      <button onclick="show('kingdoms')">Enter the World Map</button>
-    </div>
-  </div>
-  <div class="stats">
-    <div class="stat">🪙 Coins: <b id="coins">100</b></div>
-    <div class="stat">💎 Gems: <b id="gems">20</b></div>
-    <div class="stat">⭐ XP: <b id="xp">0</b></div>
-    <div class="stat">🏆 Wins: <b id="wins">0</b></div>
-  </div>
-  <div class="panel">
-    <h2>📜 The Eclipse Story</h2>
-    <p>Long ago, ten magical kingdoms were protected by the Star Guardians. One day, mysterious shadows covered the sky and the kingdom portals went silent.</p>
-    <p>Now, 50 young magical warriors have awakened. Their mission is to restore the lost starlight by solving guardian riddles, collecting treasures and discovering the power of friendship.</p>
-    <button onclick="show('quests')">Begin Your Adventure</button>
-  </div>
-  <div class="panel">
-    <h2>🌟 Your Adventure Progress</h2>
-    <div class="progress"><span id="homeProgress" style="width:0%"></span></div>
-    <p id="progressText" class="muted">Your journey is just beginning!</p>
-  </div>
+<section id="home" class="page active">
+<div class="hero">
+<div>
+<h2>ENTER THE ECLIPSE</h2>
+<p>50 warriors. 10 kingdoms. Countless adventures.</p>
+<p>Choose your team and protect the magical worlds.</p>
+<button onclick="show('battle')">⚔️ ENTER BATTLE</button>
+<button onclick="show('warriors')">Meet Warriors</button>
+</div>
+</div>
+<div class="grid">
+<div class="panel"><h3>⚔️ Battle Arena</h3><p>Fight waves of magical shadow creatures.</p><button onclick="show('battle')">Play</button></div>
+<div class="panel"><h3>🏰 Kingdom Defence</h3><p>Protect all ten fantasy kingdoms.</p><button onclick="show('kingdoms')">Explore</button></div>
+<div class="panel"><h3>💎 Treasure Hunt</h3><p>Discover hidden rewards and mysteries.</p><button onclick="show('treasure')">Explore</button></div>
+</div>
 </section>
 
-<section id="warriors">
-  <h2>⚔️ Legendary Warrior Gallery</h2>
-  <p class="muted">Discover all 50 warriors. Select up to three to form your team.</p>
-  <input id="search" placeholder="Search warrior, role or power..." oninput="renderWarriors()">
-  <div class="grid" id="warriorGrid"></div>
+<section id="warriors" class="page">
+<h2>⚔️ The 50 Warriors</h2>
+<p class="muted">Select up to three warriors for your battle team.</p>
+<div id="teamStatus" class="panel">Your team: none selected</div>
+<div id="warriorGrid" class="grid"></div>
 </section>
 
-<section id="team">
-  <h2>🛡️ Your Magical Team</h2>
-  <p>Choose up to three warriors from the gallery.</p>
-  <div class="grid" id="teamGrid"></div>
-  <div class="panel">
-    <h3>Team Power</h3>
-    <div class="big gold" id="teamPower">0</div>
-    <p class="muted">Combined warrior strength</p>
-  </div>
+<section id="kingdoms" class="page">
+<h2>🏰 Ten Magical Kingdoms</h2>
+<div id="kingdomGrid" class="grid"></div>
 </section>
 
-<section id="kingdoms">
-  <h2>🗺️ Ten Enchanted Kingdoms</h2>
-  <p class="muted">Complete each kingdom guardian challenge to unlock the next destination.</p>
-  <div class="grid" id="kingdomGrid"></div>
+<section id="battle" class="page">
+<h2>🔥 ECLIPSE WAR ZONE</h2>
+<div class="panel">
+<h3>Choose your battle mode</h3>
+<div class="grid">
+<div class="card"><div class="emoji">⚔️</div><h3>Arena Waves</h3><p>Face a series of increasingly difficult enemies.</p><button onclick="startBattle('arena')">Enter Arena</button></div>
+<div class="card"><div class="emoji">🏰</div><h3>Kingdom Defence</h3><p>Defend a kingdom against magical invaders.</p><button onclick="startBattle('defence')">Defend Kingdom</button></div>
+</div>
+</div>
+<div id="battlePanel" class="panel">
+<h3>🌌 Waiting for your mission</h3>
+<p>Select a battle mode to begin.</p>
+</div>
 </section>
 
-<section id="quests">
-  <h2>📜 Adventure Quest Board</h2>
-  <div class="grid" id="questGrid"></div>
-  <div class="panel">
-    <h3>🌙 Guardian's Riddle</h3>
-    <p id="riddleQuestion">I shine at night but I am not a lamp. What am I?</p>
-    <div id="riddleOptions"></div>
-    <p id="riddleResult" class="gold"></p>
-  </div>
+<section id="quests" class="page">
+<h2>🗺️ Adventure Quests</h2>
+<div id="questGrid" class="grid"></div>
 </section>
 
-<section id="treasure">
-  <h2>💎 Hidden Treasure Hunt</h2>
-  <div class="panel">
-    <div class="big">🗝️ 🏰 ✨</div>
-    <h3>Explore the unlocked kingdom</h3>
-    <p>Search for hidden treasure. Each discovery brings coins, gems or adventure XP.</p>
-    <button onclick="findTreasure()">Search for Treasure</button>
-    <p id="treasureResult" class="gold"></p>
-    <p class="muted">You can explore again after each search.</p>
-  </div>
+<section id="treasure" class="page">
+<h2>💎 Treasure Chamber</h2>
+<div class="panel">
+<div style="font-size:55px">🧰</div>
+<h3>Mystery Treasure Chest</h3>
+<p>Open a chest to find a reward. Costs 50 coins.</p>
+<button onclick="openTreasure()">Open Treasure</button>
+<p id="treasureResult" class="muted"></p>
+</div>
 </section>
 
-<section id="bonds">
-  <h2>💜 Warrior Bond Chamber</h2>
-  <p>Some warriors share a special magical connection. Select the matching pair in your team to discover their combo power.</p>
-  <div class="grid" id="bondGrid"></div>
-  <div class="panel">
-    <h3>Team Bond Status</h3>
-    <p id="bondStatus">Choose warriors in My Team to discover their bonds.</p>
-  </div>
+<section id="pets" class="page">
+<h2>🐾 Magical Companions</h2>
+<div id="petGrid" class="grid"></div>
 </section>
 
-<section id="evolution">
-  <h2>🌌 Awakening & Evolution Chamber</h2>
-  <div class="panel">
-    <p>Choose a warrior and spend gems to unlock their next magical form.</p>
-    <select id="evolveSelect" style="width:100%;padding:12px;background:#160f25;color:white;border:1px solid #765097;border-radius:9px" onchange="updateEvolution()"></select>
-    <div id="evolveInfo"></div>
-    <button onclick="evolveWarrior()">Unlock Next Form</button>
-    <p id="evolveResult" class="gold"></p>
-  </div>
+<section id="bonds" class="page">
+<h2>💞 Warrior Bond Combos</h2>
+<div id="bondGrid" class="grid"></div>
 </section>
 
-<section id="tournament">
-  <h2>🏆 Eclipse Tournament</h2>
-  <div class="panel">
-    <h3>Magical Knowledge Challenge</h3>
-    <p>Answer a question to earn tournament points. Your team represents your kingdom!</p>
-    <p id="battleQuestion"></p>
-    <div id="battleOptions"></div>
-    <p id="battleResult" class="gold"></p>
-    <p>Correct answers: <b id="battleScore">0</b></p>
-    <button onclick="newBattleQuestion()">Next Challenge</button>
-  </div>
+<section id="evolution" class="page">
+<h2>✨ Warrior Evolution</h2>
+<div class="panel">
+<p>Choose a warrior to evolve. Evolution costs 100 coins.</p>
+<select id="evolveSelect"></select>
+<button onclick="evolveWarrior()">✨ Evolve</button>
+<p id="evolveResult"></p>
+</div>
 </section>
 
-<section id="pets">
-  <h2>🐾 Magical Companions</h2>
-  <p>Choose a companion to join your adventures.</p>
-  <div class="grid" id="petGrid"></div>
-  <div class="panel">
-    <h3>Your Companion</h3>
-    <p id="petStatus">No companion selected yet.</p>
-  </div>
+<section id="tournament" class="page">
+<h2>🏆 Eclipse Tournament</h2>
+<div class="panel">
+<h3>Knowledge Challenge</h3>
+<p id="quizQuestion"></p>
+<div id="quizOptions" class="grid"></div>
+<p id="quizResult"></p>
+<button onclick="newQuiz()">Next Challenge</button>
+</div>
 </section>
 </main>
-<footer>🌙 Cute Demon Hunters – Eclipse Rising | Made for magical adventures ✨</footer>
+<footer>🌙 Cute Demon Hunters • Eclipse Rising 🌙<br><span class="small">A magical fantasy adventure</span></footer>
 
 <script>
-const names=["Luna","Flame","Nova","Raven","Frost","Blaze","Aqua","Iris","Ember","Willow","Orion","Onyx","Pearl","Skye","Bolt","Mimi","Poppy","Coco","Mochi","Bubbles","Suki","Tango","Daisy","Marina","Jade","Zara","Atlas","Violet","Opal","Cinder","Misty","Comet","Sable","Sunny","Aurora","Twinkle","Rumble","Sol","Myst","Pixel","Echo","Kiki","Tinker","Fable","Velvet","Nibbles","Berry","Panda","Clover","Pip"];
-const roles=["Moon Guardian","Flame Mage","Star Archer","Shadow Scout","Frost Keeper","Solar Knight","Ocean Healer","Prism Mage","Fire Dancer","Forest Guardian"];
-const powers=["Lunar Shield","Solar Burst","Meteor Rain","Shadow Veil","Crystal Frost","Phoenix Spark","Tidal Wave","Rainbow Beam","Ember Dance","Nature Bloom"];
-const weapons=["Moon Staff","Flame Wand","Star Bow","Shadow Fan","Crystal Bell","Sun Scepter","Ocean Orb","Prism Wand","Fire Ribbon","Leaf Staff"];
-const emojis=["🌙","🔥","🌟","🦇","❄️","☀️","🌊","🌈","🧡","🌿","🔭","🖤","🦪","☁️","⚡","🐱","🌺","🐻","🍡","🫧","🌸","🎀","🌼","🐬","💚","💜","🛡️","🪻","💎","🕯️","🌫️","☄️","🪶","🌞","🌌","✨","🪨","🌅","🔮","💠","🎵","🐰","⚙️","📖","🦋","🐭","🍓","🐼","🍀","🐣"];
-const rarities=["Common","Rare","Epic","Legendary"];
-const warriors=names.map((name,i)=>({
- id:i,name,role:roles[i%10],power:powers[i%10],weapon:weapons[i%10],
- emoji:emojis[i],strength:60+(i*7%41),rarity:rarities[i%4],form:0
-}));
+const names=[
+"Luna","Flame","Nova","Raven","Frost","Blaze","Aqua","Iris","Ember","Willow",
+"Orion","Onyx","Pearl","Skye","Bolt","Mimi","Poppy","Coco","Mochi","Bubbles",
+"Suki","Tango","Daisy","Marina","Jade","Zara","Atlas","Violet","Opal","Cinder",
+"Misty","Comet","Sable","Sunny","Aurora","Twinkle","Rumble","Sol","Myst","Pixel",
+"Echo","Kiki","Tinker","Fable","Velvet","Nibbles","Berry","Panda","Clover","Pip"
+];
+const icons=["🌙","🔥","🌟","🦇","❄️","💥","🌊","🌈","🕯️","🌿","🔭","🖤","🐚","☁️","⚡","🐱","🌺","🐻","🍡","🫧","🌸","🎵","🌼","🐬","💎","🦋","🛡️","💜","🔮","🌋","🌫️","☄️","🪶","☀️","🌅","✨","🪨","🌞","🌌","🤖","🔊","🐰","🔧","📖","🎀","🐭","🍓","🐼","🍀","🐣"];
 const kingdoms=["Moonlight Forest 🌙","Candy Kingdom 🍭","Crystal Cave 💎","Ocean Kingdom 🌊","Shadow Castle 🏰","Fairy Valley 🧚","Frozen Mountain ❄️","Volcano Island 🌋","Star Kingdom ⭐","Eternal Kingdom 🔮"];
-const pets=["Moon Fox 🦊","Star Bunny 🐰","Crystal Cat 🐱","Cloud Dragon 🐉","Tiny Phoenix 🐦","Dream Panda 🐼"];
-const bonds=[
-["Luna","Suki","Lunar Harmony","Moonlight Duet"],
-["Flame","Blaze","Blazing Hearts","Twin Flame"],
-["Nova","Comet","Cosmic Connection","Meteor Symphony"],
-["Raven","Pearl","Shadow Tide","Midnight Ocean"],
-["Frost","Jade","Crystal Frost","Frozen Crystal"],
-["Aqua","Marina","Ocean Sisters","Tidal Harmony"],
-["Iris","Aurora","Prism Aurora","Rainbow Sky"],
-["Willow","Daisy","Forest Friends","Evergreen Bloom"],
-["Orion","Sol","Solar Galaxy","Starfire Nova"],
-["Mimi","Poppy","Dream Garden","Dream Blossom"]
-];
-const riddles=[
-{q:"I shine at night but I am not a lamp. What am I?",a:["Moon","Tree","River"],c:0},
-{q:"I have many colours but I am not a painting. What am I?",a:["Stone","Rainbow","Cloud"],c:1},
-{q:"I have keys but open no doors. What am I?",a:["Piano","Book","Flower"],c:0},
-{q:"I fly without wings and cry without eyes. What am I?",a:["Cloud","Rock","Chair"],c:0},
-{q:"The more you take, the more you leave behind. What are they?",a:["Coins","Footsteps","Stars"],c:1}
-];
-const battleQuestions=[
-{q:"Which planet is known as the Red Planet?",a:["Mars","Venus","Jupiter"],c:0},
-{q:"How many sides does a hexagon have?",a:["Five","Six","Eight"],c:1},
-{q:"Which star is closest to Earth?",a:["Sirius","The Sun","Polaris"],c:1},
-{q:"What is the largest ocean?",a:["Pacific","Indian","Arctic"],c:0},
-{q:"Which gas do plants absorb?",a:["Oxygen","Nitrogen","Carbon dioxide"],c:2},
-{q:"What is 12 × 8?",a:["86","96","108"],c:1}
-];
+const pets=["Luna Fox 🦊","Crystal Cat 🐱","Star Bunny 🐰","Moon Dragon 🐉","Cloud Bear 🐻","Tiny Phoenix 🐦"];
+const bonds=["Luna + Suki = Lunar Harmony","Flame + Blaze = Twin Flame","Nova + Comet = Meteor Symphony","Raven + Pearl = Shadow Tide","Frost + Jade = Frozen Crystal","Aqua + Marina = Tidal Harmony","Iris + Aurora = Prism Aurora","Willow + Daisy = Evergreen Bloom","Orion + Sol = Starfire Nova","Mimi + Poppy = Dream Blossom"];
+let save;
+try{save=JSON.parse(localStorage.getItem("eclipseAnimeSave"))||{};}catch(e){save={};}
+let coins=save.coins??500,gems=save.gems??50,xp=save.xp??0,level=save.level??1;
+let team=save.team||[],evolved=save.evolved||[],completed=save.completed||[],petOwned=save.petOwned||[];
+let battle=null;
 
-let save={coins:100,gems:20,xp:0,wins:0,team:[],unlocked:1,completed:[],treasures:0,evolved:{},pet:"",battleScore:0,questClaims:[],riddleIndex:0};
-try{const old=JSON.parse(localStorage.getItem("eclipseAnimeSave"));if(old)save={...save,...old}}catch(e){}
-function persist(){localStorage.setItem("eclipseAnimeSave",JSON.stringify(save));updateStats()}
+function persist(){
+localStorage.setItem("eclipseAnimeSave",JSON.stringify({coins,gems,xp,level,team,evolved,completed,petOwned}));
+updateStats();
+}
 function updateStats(){
- document.getElementById("coins").textContent=save.coins;
- document.getElementById("gems").textContent=save.gems;
- document.getElementById("xp").textContent=save.xp;
- document.getElementById("wins").textContent=save.wins;
- document.getElementById("battleScore").textContent=save.battleScore;
- const p=Math.min(100,save.completed.length*10);
- document.getElementById("homeProgress").style.width=p+"%";
- document.getElementById("progressText").textContent=save.completed.length+" of 10 kingdom guardians completed";
+document.getElementById("coins").textContent=coins;
+document.getElementById("gems").textContent=gems;
+document.getElementById("xp").textContent=xp;
+document.getElementById("level").textContent=level;
 }
 function show(id){
- document.querySelectorAll("main section").forEach(s=>s.classList.remove("active"));
- document.getElementById(id).classList.add("active");
- if(id==="warriors")renderWarriors();
- if(id==="team")renderTeam();
- if(id==="kingdoms")renderKingdoms();
- if(id==="quests")renderQuests();
- if(id==="bonds")renderBonds();
- if(id==="evolution")setupEvolution();
- if(id==="pets")renderPets();
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+if(id==="battle")renderBattle();
+}
+function gainXP(n){
+xp+=n;
+if(xp>=level*100){xp-=level*100;level++;coins+=50;alert("🌟 Level up! You earned 50 bonus coins!");}
+persist();
 }
 function renderWarriors(){
- const q=(document.getElementById("search")?.value||"").toLowerCase();
- document.getElementById("warriorGrid").innerHTML=warriors.filter(w=>(w.name+" "+w.role+" "+w.power).toLowerCase().includes(q)).map(w=>{
- const level=save.evolved[w.id]||0;
- return `<div class="card warrior">
- <div class="avatar">${w.emoji}</div><h3>${w.name}</h3>
- <span class="pill">${w.rarity}</span><span class="pill">${["Normal","Awakened","Eclipse"][level]}</span>
- <p class="muted">${w.role}</p><p>✨ ${w.power}</p><p>🔮 ${w.weapon}</p>
- <p>Strength: <b class="gold">${w.strength+level*20}</b></p>
- <button onclick="toggleTeam(${w.id})">${save.team.includes(w.id)?"Remove from Team":"Choose Warrior"}</button>
- </div>`}).join("");
+document.getElementById("warriorGrid").innerHTML=names.map((n,i)=>`
+<div class="card ${team.includes(n)?"selected":""}">
+<div class="emoji">${icons[i]}</div><h3>${n}</h3>
+<p class="muted">${["Guardian","Blaster","Mage","Scout","Healer"][i%5]}</p>
+<p>Power: ${50+(i*7)%51}${evolved.includes(n)?" • ✨ Evolved":""}</p>
+<button onclick="selectWarrior('${n}')">${team.includes(n)?"Remove":"Select"}</button>
+</div>`).join("");
+document.getElementById("teamStatus").textContent="Your team: "+(team.join(", ")||"none selected")+" ("+team.length+"/3)";
+document.getElementById("evolveSelect").innerHTML=names.map(n=>`<option>${n}</option>`).join("");
 }
-function toggleTeam(id){
- if(save.team.includes(id))save.team=save.team.filter(x=>x!==id);
- else if(save.team.length<3)save.team.push(id);
- else alert("Your team can have only 3 warriors. Remove one first.");
- persist();renderWarriors();renderTeam();
-}
-function renderTeam(){
- const grid=document.getElementById("teamGrid");
- grid.innerHTML=save.team.length?save.team.map(id=>{
- const w=warriors[id];return `<div class="card"><div class="avatar">${w.emoji}</div><h3>${w.name}</h3><p>${w.role}</p><p>Power: ${w.power}</p><button onclick="toggleTeam(${id})">Remove</button></div>`
- }).join(""):"<p class='muted'>Your team is waiting for its first warrior. Visit the Warrior Gallery!</p>";
- document.getElementById("teamPower").textContent=save.team.reduce((n,id)=>n+warriors[id].strength+20*(save.evolved[id]||0),0);
+function selectWarrior(n){
+if(team.includes(n))team=team.filter(x=>x!==n);
+else if(team.length<3)team.push(n);
+else alert("Your team can contain only three warriors!");
+persist();renderWarriors();
 }
 function renderKingdoms(){
- document.getElementById("kingdomGrid").innerHTML=kingdoms.map((k,i)=>{
- const open=i<save.unlocked,done=save.completed.includes(i);
- return `<div class="card"><h3>${k}</h3><p>${done?"Guardian challenge completed":open?"Portal is open":"🔒 Portal sealed"}</p>
- <span class="pill">${done?"Restored":open?"Available":"Locked"}</span><br><br>
- <button ${!open||done?"disabled":""} onclick="completeKingdom(${i})">${done?"Completed":open?"Enter Guardian Trial":"Locked"}</button></div>`
- }).join("");
-}
-function completeKingdom(i){
- if(save.team.length===0){alert("Choose at least one warrior before entering a guardian trial!");show("team");return}
- const r=riddles[i%riddles.length];
- const ans=prompt("Guardian Trial:\n"+r.q+"\n\n"+r.a.map((x,n)=>(n+1)+". "+x).join("\n")+"\n\nEnter 1, 2 or 3");
- if(Number(ans)-1===r.c){
-  save.completed.push(i);save.unlocked=Math.max(save.unlocked,Math.min(10,i+2));
-  save.coins+=50;save.gems+=3;save.xp+=100;persist();
-  alert("Guardian challenge completed! +50 coins, +3 gems and +100 XP.");
- }else alert("Not quite! Try again. The guardian's riddle is still waiting.");
- renderKingdoms();
+document.getElementById("kingdomGrid").innerHTML=kingdoms.map((k,i)=>`
+<div class="card"><div class="emoji">${["🌙","🍭","💎","🌊","🏰","🧚","❄️","🌋","⭐","🔮"][i]}</div>
+<h3>${k}</h3><p class="muted">Defence mission ${i+1}</p>
+<button onclick="startBattle('defence',${i})">Defend</button></div>`).join("");
 }
 function renderQuests(){
- const quests=[
- ["Explorer","Unlock 3 kingdoms",save.unlocked>=3,30,2],
- ["Treasure Seeker","Find 2 treasure chests",save.treasures>=2,40,3],
- ["Team Builder","Choose 3 warriors",save.team.length===3,25,1],
- ["Story Keeper","Complete 1 guardian trial",save.completed.length>=1,50,3],
- ["Pet Friend","Choose a magical pet",!!save.pet,20,1]
- ];
- document.getElementById("questGrid").innerHTML=quests.map((q,i)=>{
- const claimed=save.questClaims.includes(i);
- return `<div class="card"><h3>📜 ${q[0]}</h3><p>${q[1]}</p><span class="pill">${q[2]?"Completed": "In progress"}</span><p>Reward: ${q[3]} coins + ${q[4]} gems</p>
- <button ${!q[2]||claimed?"disabled":""} onclick="claimQuest(${i},${q[3]},${q[4]})">${claimed?"Reward Claimed":"Claim Reward"}</button></div>`
- }).join("");
- const r=riddles[save.riddleIndex%riddles.length];
- document.getElementById("riddleQuestion").textContent=r.q;
- document.getElementById("riddleOptions").innerHTML=r.a.map((a,i)=>`<button onclick="answerRiddle(${i})">${a}</button>`).join(" ");
+const qs=["Find the lost moon crystal","Solve the guardian's riddle","Protect the fairy bridge","Discover the hidden star","Restore the crystal fountain","Defend the candy gates"];
+document.getElementById("questGrid").innerHTML=qs.map((q,i)=>`
+<div class="card"><div class="emoji">🗺️</div><h3>${q}</h3>
+<p>Reward: ${50+i*10} coins</p>
+<button onclick="completeQuest(${i})" ${completed.includes("q"+i)?"disabled":""}>${completed.includes("q"+i)?"Completed":"Complete Quest"}</button></div>`).join("");
 }
-function claimQuest(i,c,g){save.questClaims.push(i);save.coins+=c;save.gems+=g;save.xp+=50;persist();renderQuests();alert("Quest reward collected!")}
-function answerRiddle(i){
- const r=riddles[save.riddleIndex%riddles.length];
- if(i===r.c){save.coins+=15;save.xp+=25;save.riddleIndex++;document.getElementById("riddleResult").textContent="Correct! +15 coins and +25 XP ✨"}
- else document.getElementById("riddleResult").textContent="Try again! Think carefully, explorer.";
- persist();renderQuests();
-}
-function findTreasure(){
- const rewards=[["coins",25],["coins",50],["gems",2],["gems",4],["xp",40]];
- const r=rewards[Math.floor(Math.random()*rewards.length)];
- save[r[0]]+=r[1];save.treasures++;persist();
- document.getElementById("treasureResult").textContent=`🎉 Treasure found! You received ${r[1]} ${r[0]}!`;
-}
-function renderBonds(){
- document.getElementById("bondGrid").innerHTML=bonds.map(b=>{
- const ready=save.team.includes(names.indexOf(b[0]))&&save.team.includes(names.indexOf(b[1]));
- return `<div class="card"><h3>💜 ${b[2]}</h3><p>${b[0]} + ${b[1]}</p><p class="muted">Combo: ${b[3]}</p><span class="pill">${ready?"Bond Activated":"Choose both warriors"}</span></div>`;
- }).join("");
- const active=bonds.filter(b=>save.team.includes(names.indexOf(b[0]))&&save.team.includes(names.indexOf(b[1])));
- document.getElementById("bondStatus").textContent=active.length?active.map(b=>b[2]+" – "+b[3]).join(" | "):"No bonds activated yet. Try selecting a matching pair!";
-}
-function setupEvolution(){
- document.getElementById("evolveSelect").innerHTML=warriors.map(w=>`<option value="${w.id}">${w.name}</option>`).join("");
- updateEvolution();
-}
-function updateEvolution(){
- const id=Number(document.getElementById("evolveSelect").value||0);
- const w=warriors[id],level=save.evolved[id]||0;
- document.getElementById("evolveInfo").innerHTML=`<div class="avatar">${w.emoji}</div><h3>${w.name}</h3><p>Current form: ${["Normal","Awakened","Eclipse"][level]}</p><p>Strength: ${w.strength+level*20}</p><p>Next evolution cost: ${level===0?5:level===1?10:"Fully evolved!"} gems</p>`;
-}
-function evolveWarrior(){
- const id=Number(document.getElementById("evolveSelect").value);
- const level=save.evolved[id]||0;
- if(level>=2){document.getElementById("evolveResult").textContent="This warrior has reached the Eclipse form!";return}
- const cost=level===0?5:10;
- if(save.gems<cost){document.getElementById("evolveResult").textContent="Not enough gems. Find treasure or complete quests!";return}
- save.gems-=cost;save.evolved[id]=level+1;save.xp+=50;persist();updateEvolution();renderWarriors();
- document.getElementById("evolveResult").textContent="✨ Evolution successful! A new magical form has awakened!";
+function completeQuest(i){
+if(completed.includes("q"+i))return;
+if(!team.length){alert("Select a warrior first!");return;}
+completed.push("q"+i);coins+=50+i*10;gainXP(30);
+renderQuests();persist();alert("Quest complete! Rewards collected.");
 }
 function renderPets(){
- document.getElementById("petGrid").innerHTML=pets.map(p=>`<div class="card"><div class="avatar">${p.split(" ").slice(-1)[0]}</div><h3>${p}</h3><button onclick="choosePet('${p}')">${save.pet===p?"Selected":"Choose Companion"}</button></div>`).join("");
- document.getElementById("petStatus").textContent=save.pet?"Your companion: "+save.pet:"Choose a magical companion to travel with you.";
+document.getElementById("petGrid").innerHTML=pets.map((p,i)=>`
+<div class="card"><div class="emoji">${p.split(" ").slice(-1)}</div><h3>${p}</h3>
+<button onclick="getPet(${i})">${petOwned.includes(i)?"Owned":"Adopt • 40 coins"}</button></div>`).join("");
 }
-function choosePet(p){save.pet=p;persist();renderPets()}
-let currentBattle=0;
-function newBattleQuestion(){
- currentBattle=Math.floor(Math.random()*battleQuestions.length);
- const q=battleQuestions[currentBattle];
- document.getElementById("battleQuestion").textContent=q.q;
- document.getElementById("battleOptions").innerHTML=q.a.map((a,i)=>`<button onclick="answerBattle(${i})">${a}</button>`).join(" ");
- document.getElementById("battleResult").textContent="";
+function getPet(i){
+if(petOwned.includes(i))return;
+if(coins<40){alert("Not enough coins!");return;}
+coins-=40;petOwned.push(i);persist();renderPets();
 }
-function answerBattle(i){
- const q=battleQuestions[currentBattle];
- if(i===q.c){
-  save.battleScore++;save.wins++;save.coins+=20;save.xp+=30;
-  document.getElementById("battleResult").textContent="✨ Correct! Your team earns 20 coins and 30 XP!";
- }else document.getElementById("battleResult").textContent="Good try! Learn the answer and try the next challenge.";
- persist();document.getElementById("battleScore").textContent=save.battleScore;
- document.querySelectorAll("#battleOptions button").forEach(b=>b.disabled=true);
+function renderBonds(){
+document.getElementById("bondGrid").innerHTML=bonds.map((b,i)=>`
+<div class="card"><div class="emoji">💞</div><h3>Bond ${i+1}</h3><p>${b}</p></div>`).join("");
+}
+function openTreasure(){
+if(coins<50){document.getElementById("treasureResult").textContent="Not enough coins!";return;}
+coins-=50;let r=Math.random();
+if(r<.5){let v=50+Math.floor(Math.random()*100);coins+=v;document.getElementById("treasureResult").textContent="🎉 Found "+v+" coins!";}
+else if(r<.8){gems+=10;document.getElementById("treasureResult").textContent="💎 Found 10 gems!";}
+else{gainXP(40);document.getElementById("treasureResult").textContent="⭐ Found 40 XP!";}
+persist();
+}
+function evolveWarrior(){
+let n=document.getElementById("evolveSelect").value;
+if(evolved.includes(n)){document.getElementById("evolveResult").textContent=n+" is already evolved!";return;}
+if(coins<100){document.getElementById("evolveResult").textContent="Not enough coins!";return;}
+coins-=100;evolved.push(n);persist();renderWarriors();
+document.getElementById("evolveResult").textContent="✨ "+n+" has evolved!";
+}
+const questions=[
+{q:"Which planet is known as the Red Planet?",o:["Mars","Venus","Jupiter"],a:0},
+{q:"What is the largest ocean?",o:["Indian","Pacific","Arctic"],a:1},
+{q:"How many sides does a hexagon have?",o:["Five","Six","Eight"],a:1},
+{q:"Which star is closest to Earth?",o:["Sirius","The Sun","Polaris"],a:1},
+{q:"What is H2O commonly called?",o:["Oxygen","Water","Hydrogen"],a:1}
+];
+let quizIndex=0;
+function newQuiz(){
+quizIndex=Math.floor(Math.random()*questions.length);
+let q=questions[quizIndex];
+document.getElementById("quizQuestion").textContent=q.q;
+document.getElementById("quizOptions").innerHTML=q.o.map((o,i)=>`<button onclick="answerQuiz(${i})">${o}</button>`).join("");
+document.getElementById("quizResult").textContent="";
+}
+function answerQuiz(i){
+let q=questions[quizIndex];
+if(i===q.a){coins+=25;gainXP(20);document.getElementById("quizResult").textContent="Correct! +25 coins and +20 XP";}
+else document.getElementById("quizResult").textContent="Not quite! Try the next challenge.";
+persist();
+}
+
+// BATTLE SYSTEM
+const enemyTypes=[
+{name:"Shadow Imp",icon:"👾",hp:70,attack:10},
+{name:"Night Phantom",icon:"👻",hp:100,attack:14},
+{name:"Crystal Golem",icon:"🗿",hp:140,attack:18},
+{name:"Eclipse Dragon",icon:"🐲",hp:230,attack:22},
+{name:"Void Guardian",icon:"🦇",hp:300,attack:25}
+];
+function startBattle(mode,kingdom=0){
+if(!team.length){alert("First select at least one warrior in the Warriors section!");show("warriors");return;}
+battle={
+mode,kingdom,wave:1,enemyIndex:0,
+enemyHP:enemyTypes[0].hp,
+playerHP:100,playerMax:100,
+enemyMax:enemyTypes[0].hp,
+energy:100,turn:true,finished:false,
+shots:0,missionName:mode==="arena"?"Arena Waves":kingdoms[kingdom]
+};
+renderBattle();
+}
+function currentEnemy(){
+return enemyTypes[Math.min(battle.wave-1,enemyTypes.length-1)];
+}
+function renderBattle(){
+let el=document.getElementById("battlePanel");
+if(!battle){
+el.innerHTML="<h3>🌌 Waiting for your mission</h3><p>Choose Arena Waves or Kingdom Defence above.</p>";return;
+}
+if(battle.finished)return;
+let e=currentEnemy();
+el.innerHTML=`
+<h3>${battle.mode==="arena"?"⚔️ Arena Wave "+battle.wave:"🏰 "+battle.missionName+" Defence"}</h3>
+<div class="battle-arena">
+<p class="muted">SHADOW ENEMY • ${e.name}</p>
+<div class="enemy" id="enemyArt">${e.icon}</div>
+<h3>${e.name}</h3>
+<p>Enemy energy: ${battle.enemyHP} / ${battle.enemyMax}</p>
+<div class="bar"><div style="width:${Math.max(0,battle.enemyHP/battle.enemyMax*100)}%"></div></div>
+<div class="player">🛡️ ${team.map(n=>names.indexOf(n)>=0?icons[names.indexOf(n)]:"⚔️").join(" ")}</div>
+<p>Team health: ${battle.playerHP}/${battle.playerMax}</p>
+<div class="bar"><div style="width:${battle.playerHP/battle.playerMax*100}%;background:linear-gradient(90deg,#0ea5e9,#8b5cf6)"></div></div>
+<p>Energy: ${battle.energy}/100</p>
+<div class="bar"><div style="width:${battle.energy}%"></div></div>
+<div class="battle-log" id="battleLog">The battle begins! Choose your action.</div>
+</div>
+<div class="grid" style="margin-top:12px">
+<button onclick="attack('magic')">🔮 Magic Blast</button>
+<button onclick="attack('laser')">🔵 Laser Blaster</button>
+<button onclick="attack('special')">⚡ Special Power (40 energy)</button>
+<button onclick="attack('shield')">🛡️ Crystal Shield</button>
+</div>
+<button style="margin-top:12px" onclick="retreat()">Retreat to Camp</button>`;
+}
+function battleLog(msg){
+let l=document.getElementById("battleLog");if(l)l.textContent=msg;
+}
+function attack(type){
+if(!battle||battle.finished)return;
+let damage=0,msg="";
+if(type==="magic"){damage=25+Math.floor(Math.random()*16);msg="✨ Magical energy blast!";}
+if(type==="laser"){damage=20+Math.floor(Math.random()*21);msg="🔵 Futuristic laser beam!";}
+if(type==="special"){
+if(battle.energy<40){battleLog("Not enough energy. Try another move!");return;}
+battle.energy-=40;damage=65+Math.floor(Math.random()*21);msg="⚡ ULTIMATE POWER! A massive energy wave strikes!";
+}
+if(type==="shield"){
+battle.energy=Math.min(100,battle.energy+25);
+battle.playerHP=Math.min(battle.playerMax,battle.playerHP+20);
+msg="🛡️ Crystal shield activated! Team recovered 20 health.";
+}
+if(type!=="shield"){
+battle.enemyHP=Math.max(0,battle.enemyHP-damage);
+let art=document.getElementById("enemyArt");
+if(art){art.classList.remove("hit");void art.offsetWidth;art.classList.add("hit");}
+msg+=` ${damage} magical damage!`;
+}
+battle.energy=Math.min(100,battle.energy+10);
+if(battle.enemyHP<=0){
+renderBattle();
+battleLog(msg+" Enemy defeated!");
+setTimeout(nextWave,800);
+return;
+}
+let e=currentEnemy();
+battle.playerHP=Math.max(0,battle.playerHP-e.attack);
+msg+=` Enemy responds with a magical pulse (-${e.attack} health).`;
+battleLog(msg);
+if(battle.playerHP<=0){
+battle.finished=true;
+battleLog("Your team needs to recover. Return to camp and try again!");
+setTimeout(()=>{alert("Battle ended. Your team can try again!");},100);
+return;
+}
+updateBattleBars();
+}
+function updateBattleBars(){
+let panel=document.getElementById("battlePanel");
+if(!panel)return;
+let bars=panel.querySelectorAll(".bar");
+if(bars[0])bars[0].firstElementChild.style.width=(battle.enemyHP/battle.enemyMax*100)+"%";
+if(bars[1])bars[1].firstElementChild.style.width=(battle.playerHP/battle.playerMax*100)+"%";
+if(bars[2])bars[2].firstElementChild.style.width=battle.energy+"%";
+let ps=panel.querySelectorAll(".battle-arena p");
+if(ps[1])ps[1].textContent="Enemy energy: "+battle.enemyHP+" / "+battle.enemyMax;
+if(ps[3])ps[3].textContent="Team health: "+battle.playerHP+"/"+battle.playerMax;
+if(ps[5])ps[5].textContent="Energy: "+battle.energy+"/100";
+}
+function nextWave(){
+if(!battle)return;
+coins+=30+battle.wave*10;gems+=battle.wave%3===0?5:0;gainXP(35);
+if(battle.mode==="defence"&&battle.wave>=3){
+battle.finished=true;
+document.getElementById("battlePanel").innerHTML=`
+<div class="battle-arena"><div class="enemy">🏰✨</div><h2>Kingdom Protected!</h2>
+<p>Mission complete. You earned coins, XP and gems!</p>
+<button onclick="battle=null;renderBattle()">Return to Battle Zone</button></div>`;
+persist();return;
+}
+if(battle.wave>=5){
+battle.finished=true;
+document.getElementById("battlePanel").innerHTML=`
+<div class="battle-arena"><div class="enemy">🏆</div><h2>ARENA CHAMPIONS!</h2>
+<p>You survived five waves of the Eclipse War!</p>
+<button onclick="battle=null;renderBattle()">Play Again</button></div>`;
+persist();return;
+}
+battle.wave++;
+let e=currentEnemy();
+battle.enemyHP=e.hp+(battle.wave-1)*15;
+battle.enemyMax=battle.enemyHP;
+battle.playerHP=Math.min(battle.playerMax,battle.playerHP+15);
+battle.energy=100;
+renderBattle();
+battleLog("Wave "+battle.wave+" begins! A new enemy appears.");
+persist();
+}
+function retreat(){
+battle=null;renderBattle();
 }
 updateStats();
 renderWarriors();
-newBattleQuestion();
+renderKingdoms();
+renderQuests();
+renderPets();
+renderBonds();
+newQuiz();
 </script>
 </body>
 </html>
